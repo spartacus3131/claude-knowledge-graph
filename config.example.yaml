@@ -1,0 +1,66 @@
+# Knowledge Graph Domain Config
+#
+# Swap your domain by editing this file. The schema and extractor are generic;
+# the tool_use definition below tells Claude what to look for in your documents.
+#
+# Example below is tuned for SALES CALL extraction. Replace with your own
+# entity types and relationship types for support tickets, user interviews,
+# research notes, etc.
+
+domain: sales_calls
+
+entity_types:
+  - name: company
+    description: Prospect or client companies
+    examples: ["Acme Corp", "Initech"]
+  - name: person
+    description: Individuals on calls and their roles
+    examples: ["Sarah Chen, CFO", "Mike Johnson, Director of Ops"]
+  - name: software
+    description: Tools and platforms mentioned
+    examples: ["QuickBooks Online", "HubSpot", "Gusto"]
+  - name: competitor
+    description: Competitive solutions
+    examples: ["Pilot", "Bench"]
+  - name: pain_point
+    description: Specific challenges discussed
+    examples: ["inventory tracking complexity", "month-end close delays"]
+  - name: service
+    description: Services of interest
+    examples: ["bookkeeping", "tax prep", "CFO advisory"]
+  - name: vertical
+    description: Industry verticals
+    examples: ["real estate", "construction", "e-commerce"]
+
+relationship_types:
+  - name: uses
+    description: Company uses a software/tool
+    example: "Acme Corp USES QuickBooks"
+  - name: has_pain
+    description: Company or person has a specific challenge
+    example: "Acme Corp HAS_PAIN inventory_tracking"
+  - name: competes_with
+    description: Competitive positioning
+    example: "OurProduct COMPETES_WITH Pilot"
+  - name: interested_in
+    description: Prospect interest signal
+    example: "Acme Corp INTERESTED_IN bookkeeping"
+  - name: referred_by
+    description: Referral chain
+    example: "Acme Corp REFERRED_BY their CPA"
+  - name: works_at
+    description: Person-to-company association
+    example: "Sarah Chen WORKS_AT Acme Corp"
+  - name: evaluated
+    description: Solution evaluation history
+    example: "Acme Corp EVALUATED Pilot"
+
+# Outcomes your documents can have. Used by entities_by_outcome queries.
+outcomes: ["won", "lost", "stalled", "open"]
+
+# How many top entities (by mention count) to inject into each extraction
+# prompt so Claude reuses canonical names instead of creating variants.
+top_entities_injected: 200
+
+# Claude model. claude-sonnet-4-6 or claude-haiku-4-5 recommended.
+model: claude-sonnet-4-6
